@@ -3,8 +3,7 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        int accountNumber = 0;
-
+        int accountNumber;
         // Make list
         ArrayList<BankAccount> accounts = new ArrayList<>();
 
@@ -33,7 +32,20 @@ public class Main {
                 // Determine user's selection
                 switch (choice) {
                     case 1:
-                        checkBalance();
+                            if(input.hasNextInt()) {
+                                accountNumber = input.nextInt();
+                                    BankAccount account = findAccount(accounts, accountNumber);
+                                    if (account == null) {
+                                        System.out.println("Account not found.");
+                                    } else {
+                                        System.out.println("Account found!");
+                                        System.out.println("Current balance: " + account.getBalance());
+                                    }
+
+                            } else {
+                                System.out.println("Please enter a valid account number.");
+                                input.next();
+                            }
                         break;
 
                     case 2:
@@ -52,11 +64,11 @@ public class Main {
                         System.out.println("Invalid option.");
                 }
 
-
             } else {
                 System.out.println("Please enter a valid number.");
                 input.next();
             }
+
 
 
 
@@ -74,20 +86,6 @@ public class Main {
         return null;
 
     }
-
-    //System.out.println("Enter your account number.");
-    //                if(input.hasNextInt()) {
-    //                    accountNumber = input.nextInt();
-    //
-    //                }
-
-//    // Find Account
-//    BankAccount account = findAccount(accounts, accountNumber);
-//            if (account == null) {
-//        System.out.println("Account not found.");
-//    } else {
-//        System.out.println("Account found!");
-//    }
 
 
 
